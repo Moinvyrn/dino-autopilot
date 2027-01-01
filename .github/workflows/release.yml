@@ -39,12 +39,19 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: write
+      id-token: write            # these three sign the build records of the downloads
+      attestations: write
+      artifact-metadata: write
     steps:
       - uses: actions/checkout@v7
       - uses: actions/download-artifact@v8
         with:
           path: dist
           merge-multiple: true
+      - name: Sign a record of how the downloads were built
+        uses: actions/attest@v4
+        with:
+          subject-path: dist/*
       - name: Publish the release
         env:
           GH_TOKEN: ${{ github.token }}

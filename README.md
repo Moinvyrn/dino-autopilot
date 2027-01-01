@@ -67,9 +67,9 @@ This needs Chrome 144 or newer and one setting, which the tool walks you through
 
 1. Open a new tab and go to `chrome://inspect/#remote-debugging`.
 2. Tick **Allow remote debugging for this browser instance**.
-3. When the tool connects, Chrome asks whether to allow it. Click **Allow**.
+3. When the tool connects, Chrome may ask **Allow remote debugging?** Click **Allow**.
 
-While that setting is on, programs on your computer can ask to control Chrome, and Chrome asks you each time. If you don't need it after the game, untick it.
+While that setting is on, other programs on your computer can connect to Chrome and control it. If you don't need it after the game, untick it.
 
 ## While it plays
 
@@ -82,7 +82,7 @@ While that setting is on, programs on your computer can ask to control Chrome, a
   ● Playing
 ```
 
-- **Keep the game window visible.** Chrome stops the game while its window is minimized or its tab is in the background. On Windows and macOS this can also happen when another window covers it completely. The dino waits and goes on when you bring the window back, and the terminal tells you while it's waiting.
+- **Keep the game window visible.** Chrome stops the game while its window is minimized or its tab is in the background, and this can also happen when another window covers it completely. The dino waits and goes on when you bring the window back, and the terminal tells you while it's waiting.
 - **Your keyboard and mouse don't reach the game** while the autopilot plays. A stray click can't make the dino crash.
 - **Your computer stays awake** until the game is done or you stop it. That's needed for a 14-hour run.
 - **If the dino ever crashes**, the autopilot starts a new game after a few seconds and keeps going. The terminal and the log tell you about it.
@@ -151,6 +151,13 @@ Yes. Before each release, the downloads are built on Windows, macOS and Linux, a
 **Is it safe to use my own profile?**
 The script runs only in the dino tab the tool opened. The tool doesn't read your other tabs, history, passwords, or cookies. If you'd rather not turn on remote debugging at all, use `--separate`.
 
+**How do I know a download really comes from this project?**
+GitHub Actions builds every download from the code in this repository, plays a short game with it, and publishes it, with a signed record of each build. If you have the [GitHub CLI](https://cli.github.com/), you can check a file against that record:
+
+```sh
+gh attestation verify dino-autopilot-windows-x64.exe --repo Moinvyrn/dino-autopilot
+```
+
 ## Files
 
 The tool keeps its files in one folder:
@@ -194,7 +201,7 @@ node test/lab/run.js --target 200000 --hz 60,120,144,240 --traces crashes.jsonl
 
 `node scripts/build-standalone.mjs` builds the download for your own system into `dist/`. It needs Node.js 26.
 
-To publish a release, push a tag whose message is the release notes, for example `git tag -a v1.2.0 -m "What's new"` and `git push origin v1.2.0`. GitHub Actions then builds the downloads for every system, plays a short game with each, and publishes the release.
+To publish a release, push a tag whose message is the release notes, for example `git tag -a v1.2.0 -m "What's new"` and `git push origin v1.2.0`. GitHub Actions then builds the downloads for every system, plays a short game with each, signs a record of each build, and publishes the release.
 
 ## Not affiliated with Google
 

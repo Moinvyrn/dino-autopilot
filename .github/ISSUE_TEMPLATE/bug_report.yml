@@ -1,0 +1,49 @@
+name: Something doesn't work
+description: Tell us what went wrong, so it can be fixed.
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What did you expect, and what happened instead? Copy any message from the terminal.
+    validations:
+      required: true
+  - type: dropdown
+    id: how
+    attributes:
+      label: How do you run it?
+      options:
+        - The download (.exe, .zip or .tar.gz)
+        - With Node.js
+    validations:
+      required: true
+  - type: dropdown
+    id: where
+    attributes:
+      label: Where does the dino play?
+      options:
+        - Separate window
+        - One of my Chrome profiles
+    validations:
+      required: true
+  - type: input
+    id: system
+    attributes:
+      label: Computer and Chrome version
+      description: Chrome shows its version at chrome://version.
+      placeholder: Windows 11, Chrome 156
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Dino Autopilot version
+      description: The number next to "Dino Autopilot" when it starts.
+      placeholder: 1.1.1
+  - type: textarea
+    id: log
+    attributes:
+      label: Log
+      description: |
+        The newest file in the tool's `logs` folder (the README's Files section says where that is). Drag it here.
+        The log says what happened during the run. Its file paths can include your user name.
