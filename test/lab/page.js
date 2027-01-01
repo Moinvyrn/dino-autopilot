@@ -59,6 +59,12 @@
 
   lab.boot = () => {
     window.__dinoAutopilot.start();                               // first jump starts the game
+    // In a real window a resize often comes just as the game opens, and the game's delayed resize
+    // handler then pauses it in its first jump. Do that here too, and resume it the way the
+    // terminal side does: the autopilot has to get the game going again.
+    lab.tick(lab.sampleDt());
+    runner.adjustDimensions();
+    if (window.__dinoAutopilot.status().state === 'paused') window.__dinoAutopilot.start();
     let introMs = 0;
     for (let i = 0; i < 100000; i++) {
       const dt = lab.sampleDt();

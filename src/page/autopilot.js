@@ -497,17 +497,22 @@
     if (finished) return 'finished';
     if (!enabled) return 'stopped';
     if (runner.crashed) return 'crashed';
+    if (runner.paused) return 'paused';   // also when the game paused before it got going
     if (!runner.activated && !runner.playing) return 'ready';
     if (runner.playingIntro) return 'starting';
-    if (runner.paused || !runner.playing) return 'paused';
+    if (!runner.playing) return 'paused';
     return document.visibilityState === 'visible' ? 'playing' : 'hidden';
   }
 
   window.__dinoAutopilot = {
     start() {
       if (runner.crashed) send('keyup', KEY_RESTART);
-      else if (runner.paused && runner.activated) send('keyup', KEY_JUMP);   // the game's own resume
-      else if (!runner.playing) tapJump();
+      else {
+        // A window resize from before the autopilot was added can pause the game during its
+        // first jump, before the game has really started. Resume it, then jump again.
+        if (runner.paused) send('keyup', KEY_JUMP);   // the game's own resume
+        if (!runner.activated && !tRex.jumping) tapJump();   // the first jump starts the game
+      }
       return state();
     },
     status() {
