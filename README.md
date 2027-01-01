@@ -10,7 +10,7 @@ Start it and watch. The dino jumps and ducks on its own, the terminal shows how 
 
 ## Quick start
 
-You need [Google Chrome](https://www.google.com/chrome/) and [Node.js](https://nodejs.org/) 22 or newer.
+You need [Google Chrome](https://www.google.com/chrome/) and [Node.js](https://nodejs.org/) 22 or newer. The install command also needs [Git](https://git-scm.com/).
 
 Install it once, while you're online:
 
@@ -38,7 +38,7 @@ It asks where to play. Press Enter for the separate window, which needs no setup
 
 Then sit back. A full game takes a while, about **14 hours**. Add `--target 2000` to see it work in two minutes.
 
-Don't want to install it? Download this repository (**Code → Download ZIP**, or `git clone`) and run it from that folder:
+No Git, or rather not install anything? Download this repository (**Code → Download ZIP**), unzip it, and run it from that folder:
 
 ```sh
 node bin/dino-autopilot.js
@@ -137,7 +137,7 @@ Chrome's Allow prompt may be hidden behind another window. Run the tool again an
 The counter starts with five digits again after a reload, so it shows the last five digits of the saved score. The high score is still 999,999.
 
 **Does it work on Windows and macOS?**
-It's built for Windows, macOS and Linux, but it has mostly been tested on Linux so far. If something doesn't work, please open an issue.
+Yes. It's built for all three, and its tests, which play real games in Chrome, pass on each of them. Full runs in a visible window have mostly been tried on Linux so far, so if something doesn't work, please open an issue.
 
 **Is it safe to use my own profile?**
 The script runs only in the dino tab the tool opened. The tool doesn't read your other tabs, history, passwords, or cookies. If you'd rather not turn on remote debugging at all, use `--separate`.
