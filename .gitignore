@@ -1,0 +1,5 @@
+node_modules/
+# screenshots the tool saves when you run it from this folder
+dino-autopilot-*.png
+# crash traces from the lab test example in the README
+crashes.jsonl

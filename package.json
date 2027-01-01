@@ -1,0 +1,17 @@
+{
+  "name": "dino-autopilot",
+  "version": "1.0.0",
+  "description": "Lets Chrome's offline dino game play itself, all the way to 999,999, the highest score it can show.",
+  "keywords": ["chrome", "dino", "t-rex", "offline", "game", "bot", "autopilot", "cli"],
+  "license": "MIT",
+  "repository": "github:Moinvyrn/dino-autopilot",
+  "type": "module",
+  "bin": { "dino-autopilot": "bin/dino-autopilot.js" },
+  "files": ["bin", "src"],
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "start": "node bin/dino-autopilot.js",
+    "test": "node --test test/*.test.js",
+    "test:lab": "node test/lab/run.js"
+  }
+}

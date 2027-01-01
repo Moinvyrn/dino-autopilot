@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dino Autopilot</title>
+<style>
+  :root { color-scheme: light dark; --bg: #f7f7f7; --card: #fff; --text: #202124; --muted: #5f6368; --line: #dadce0; --accent: #1a73e8; }
+  @media (prefers-color-scheme: dark) { :root { --bg: #202124; --card: #292a2d; --text: #e8eaed; --muted: #9aa0a6; --line: #3c4043; --accent: #8ab4f8; } }
+  * { box-sizing: border-box; }
+  body { margin: 0; min-height: 100vh; display: grid; place-items: center; padding: 24px 16px;
+         background: var(--bg); color: var(--text); font: 15px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  main { width: 100%; max-width: 560px; background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 28px; }
+  h1 { margin: 0 0 4px; font-size: 22px; }
+  .lead { margin: 0 0 20px; color: var(--muted); }
+  h2 { margin: 0 0 8px; font-size: 15px; }
+  ol { margin: 0 0 16px; padding-left: 22px; }
+  li { margin: 6px 0; }
+  code { font: 13px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; background: var(--bg); border: 1px solid var(--line); border-radius: 6px; padding: 2px 6px; }
+  button { font: inherit; font-size: 13px; margin-left: 6px; padding: 2px 10px; border-radius: 6px; border: 1px solid var(--line); background: var(--card); color: var(--accent); cursor: pointer; }
+  .note { margin: 0; color: var(--muted); font-size: 13px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Dino Autopilot</h1>
+  <p class="lead">This tab turns into the dino game in a moment. Keep it open.</p>
+  <h2>Still here? Chrome needs one setting first</h2>
+  <ol>
+    <li>Open a <b>new tab</b> and go to <code>chrome://inspect/#remote-debugging</code><button id="copy" type="button">Copy</button></li>
+    <li>Tick <b>Allow remote debugging for this browser instance</b>.</li>
+    <li>When Chrome asks whether to allow remote debugging, click <b>Allow</b>.</li>
+  </ol>
+  <p class="note">The terminal shows each step. The autopilot only uses this tab. You can turn the setting off again when the run is over.</p>
+</main>
+<script>
+  const button = document.getElementById('copy');
+  button.addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText('chrome://inspect/#remote-debugging'); button.textContent = 'Copied'; }
+    catch { button.textContent = 'Select and copy it'; }
+  });
+</script>
+</body>
+</html>
