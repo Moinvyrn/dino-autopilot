@@ -10,21 +10,16 @@ Start it and watch. The dino jumps and ducks on its own, the terminal shows how 
 
 ## Quick start
 
-You need [Google Chrome](https://www.google.com/chrome/) and [Node.js](https://nodejs.org/) 22 or newer. The install command also needs [Git](https://git-scm.com/).
+You need [Google Chrome](https://www.google.com/chrome/). Download Dino Autopilot for your computer:
 
-Install it once, while you're online:
+| Computer | Download |
+| --- | --- |
+| Windows | [dino-autopilot-windows-x64.exe](https://github.com/Moinvyrn/dino-autopilot/releases/latest/download/dino-autopilot-windows-x64.exe) |
+| Mac with Apple silicon (M1 or newer) | [dino-autopilot-macos-arm64.zip](https://github.com/Moinvyrn/dino-autopilot/releases/latest/download/dino-autopilot-macos-arm64.zip) |
+| Mac with an Intel processor | [dino-autopilot-macos-x64.zip](https://github.com/Moinvyrn/dino-autopilot/releases/latest/download/dino-autopilot-macos-x64.zip) |
+| Linux | [dino-autopilot-linux-x64.tar.gz](https://github.com/Moinvyrn/dino-autopilot/releases/latest/download/dino-autopilot-linux-x64.tar.gz) |
 
-```sh
-npm install -g github:Moinvyrn/dino-autopilot
-```
-
-Then start it whenever you like, with or without internet:
-
-```sh
-dino-autopilot
-```
-
-It asks where to play. Press Enter for the separate window, which needs no setup:
+Open it, and it asks where to play. Press Enter for the separate window, which needs no setup:
 
 ```
   Where should the dino play?
@@ -36,13 +31,27 @@ It asks where to play. Press Enter for the separate window, which needs no setup
    ↑/↓ to move · Enter to choose · Ctrl+C to quit
 ```
 
-Then sit back. A full game takes a while, about **14 hours**. Add `--target 2000` to see it work in two minutes.
+Then sit back. A full game takes a while, about **14 hours**. To see it work in two minutes, start it from a terminal with `--target 2000`.
 
-No Git, or rather not install anything? Download this repository (**Code → Download ZIP**), unzip it, and run it from that folder:
+It needs no internet, so you can download it now and keep it for when you're offline.
+
+### The first time you open it
+
+The app isn't signed with a paid developer certificate, so your computer may warn you once:
+
+- **Windows:** if it says "Windows protected your PC", click **More info**, then **Run anyway**.
+- **macOS:** unzip it and double-click `dino-autopilot`. If macOS won't open it, go to **System Settings → Privacy & Security**, scroll down and click **Open Anyway**.
+- **Linux:** extract it and run `./dino-autopilot` in a terminal.
+
+### With Node.js instead
+
+If you have [Node.js](https://nodejs.org/) 22 or newer and [Git](https://git-scm.com/), you can install it with npm:
 
 ```sh
-node bin/dino-autopilot.js
+npm install -g github:Moinvyrn/dino-autopilot
 ```
+
+Then run `dino-autopilot`, with or without internet. No Git? Download this repository (**Code → Download ZIP**), unzip it, and run `node bin/dino-autopilot.js` in that folder.
 
 ## Where it plays
 
@@ -137,7 +146,7 @@ Chrome's Allow prompt may be hidden behind another window. Run the tool again an
 The counter starts with five digits again after a reload, so it shows the last five digits of the saved score. The high score is still 999,999.
 
 **Does it work on Windows and macOS?**
-Yes. It's built for all three, and its tests, which play real games in Chrome, pass on each of them. Full runs in a visible window have mostly been tried on Linux so far, so if something doesn't work, please open an issue.
+Yes. Before each release, the downloads are built on Windows, macOS and Linux, and each one plays a short game in a real Chrome window. Long runs have mostly been tried on Linux so far, so if something doesn't work, please open an issue.
 
 **Is it safe to use my own profile?**
 The script runs only in the dino tab the tool opened. The tool doesn't read your other tabs, history, passwords, or cookies. If you'd rather not turn on remote debugging at all, use `--separate`.
@@ -154,6 +163,7 @@ The tool keeps its files in one folder:
 
 - `logs/`: one log per run, with what happened and the details of any crash. Attach it if you report a problem.
 - `chrome-profile/`: the separate window's Chrome profile.
+- `app/`: the download version's program files. It unpacks them here each time it starts.
 
 You can delete the folder at any time. Set `DINO_AUTOPILOT_HOME` to use another one.
 
@@ -178,6 +188,13 @@ node test/lab/run.js --target 200000 --hz 60,120,144,240 --traces crashes.jsonl
 | `src/cdp.js` | a small DevTools protocol client |
 | `src/page/autopilot.js` | the script that plays the game |
 | `test/lab/` | the lab test |
+| `scripts/` | building the download version |
+
+### Releases
+
+`node scripts/build-standalone.mjs` builds the download for your own system into `dist/`. It needs Node.js 26.
+
+To publish a release, push a tag whose message is the release notes, for example `git tag -a v1.2.0 -m "What's new"` and `git push origin v1.2.0`. GitHub Actions then builds the downloads for every system, plays a short game with each, and publishes the release.
 
 ## Not affiliated with Google
 
