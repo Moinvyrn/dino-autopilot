@@ -13,10 +13,9 @@
 //   target          score to stop at (default 999999, the most the game can show)
 //   restartDelayMs  pause before trying again after a crash (default 3000)
 //
-// API: window.__dinoAutopilot = { version, start(), status(), takeCrashes(), stop() }
+// API: window.__dinoAutopilot = { start(), status(), takeCrashes(), stop() }
 (() => {
   'use strict';
-  const VERSION = '1.0.0';
   if (window.__dinoAutopilot) window.__dinoAutopilot.stop();
 
   // ---------------- compatibility check ----------------
@@ -505,7 +504,6 @@
   }
 
   window.__dinoAutopilot = {
-    version: VERSION,
     start() {
       if (runner.crashed) send('keyup', KEY_RESTART);
       else if (runner.paused && runner.activated) send('keyup', KEY_JUMP);   // the game's own resume
@@ -515,7 +513,7 @@
     status() {
       const score = scoreNow();
       return {
-        version: VERSION, state: state(), score, best: Math.max(stats.best, score), target: opts.target,
+        state: state(), score, best: Math.max(stats.best, score), target: opts.target,
         speed: +runner.currentSpeed.toFixed(2), maxSpeed: runner.config.maxSpeed,
         attempt: stats.crashes + 1, crashes: stats.crashes, passed: stats.obstaclesPassed,
         closest: Number.isFinite(stats.minClear) ? stats.minClear : null,
