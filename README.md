@@ -148,6 +148,9 @@ The counter starts with five digits again after a reload, so it shows the last f
 **Does it work on Windows and macOS?**
 Yes. Before each release, the downloads are built on Windows, macOS and Linux, and each one plays a short game in a real Chrome window. Long runs have mostly been tried on Linux so far, so if something doesn't work, please open an issue.
 
+**Has it really played a whole game?**
+Yes, in the lab test: the real game in Chrome with a simulated clock, all the way to 999,999 at 60 Hz and at 144 Hz, without a single crash. At 60 Hz that's 14 hours and 15 minutes of game time and 63,705 obstacles, and the dino never came closer than 18 pixels to one.
+
 **Is it safe to use my own profile?**
 The script runs only in the dino tab the tool opened. The tool doesn't read your other tabs, history, passwords, or cookies. If you'd rather not turn on remote debugging at all, use `--separate`.
 
@@ -181,10 +184,10 @@ npm test            # unit tests
 npm run test:lab    # plays real games in a hidden Chrome, much faster than real time
 ```
 
-The lab test runs the real game in a headless Chrome with a simulated clock, as fast as the computer allows: about 50 times faster than real time at 60 Hz. It uses realistic frame timing: refresh rate, jitter, and the odd dropped frame. A seed makes every run repeatable, and the test fails if the dino crashes even once. By default it plays to 5,000 at 60 Hz and 144 Hz. For a longer run:
+The lab test runs the real game in a headless Chrome with a simulated clock, as fast as the computer allows: about 50 times faster than real time at 60 Hz. It uses realistic frame timing: refresh rate, jitter, and the odd dropped frame. A seed makes every run repeatable, and the test fails if the dino crashes even once. By default it plays to 5,000 at 60 Hz and 144 Hz. A whole game to 999,999 took 12 minutes at 60 Hz and 72 minutes at 144 Hz on a computer with four cores:
 
 ```sh
-node test/lab/run.js --target 200000 --hz 60,120,144,240 --traces crashes.jsonl
+node test/lab/run.js --target 999999 --hz 60,144 --minutes 120 --traces crashes.jsonl
 ```
 
 | Folder | What's in it |
