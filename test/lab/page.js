@@ -36,8 +36,11 @@
     // the first frame draws a random number (a finished blink picks the next delay): reset it.
     Object.assign(runner.tRex, { currentFrame: 0, timer: 0, animStartTime: now, blinkCount: 0 });
     runner.tRex.setBlinkDelay();
+    // Drawing is off, except for the clear at the start of each frame: it also lets Chrome drop
+    // the canvas commands recorded so far. Without it the tab's memory grows by about half a
+    // kilobyte a frame, and a long run ends with the tab crashing.
     const C = CanvasRenderingContext2D.prototype;
-    for (const m of ['drawImage', 'clearRect', 'fillRect', 'fill', 'strokeRect', 'rect', 'beginPath', 'arc', 'stroke']) C[m] = function () {};
+    for (const m of ['drawImage', 'fillRect', 'fill', 'strokeRect', 'rect', 'beginPath', 'arc', 'stroke']) C[m] = function () {};
     const interval = 1000 / cfg.hz;
     // A frame lasts one vsync interval (sometimes a few, when frames are dropped), plus the
     // difference in callback delay between this frame and the last one. Long steps are capped
