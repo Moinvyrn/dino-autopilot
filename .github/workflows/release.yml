@@ -1,0 +1,53 @@
+name: release
+
+# To publish a release, push a tag whose message is the release notes:
+#   git tag -a v1.2.0 -m "What's new" && git push origin v1.2.0
+# The downloads are built and test-played on each system first. "Run workflow" only builds them.
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest, macos-15-intel]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 26
+      - name: Build the download
+        run: node scripts/build-standalone.mjs
+      - name: Play a short game with it
+        shell: bash
+        timeout-minutes: 5
+        run: |
+          dist/dino-autopilot --version
+          ${{ runner.os == 'Linux' && 'xvfb-run -a' || '' }} dist/dino-autopilot --separate --target 200
+      - uses: actions/upload-artifact@v7
+        with:
+          name: ${{ matrix.os }}
+          path: dist/dino-autopilot-*
+
+  release:
+    if: startsWith(github.ref, 'refs/tags/')
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v8
+        with:
+          path: dist
+          merge-multiple: true
+      - name: Publish the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git fetch --force origin "$GITHUB_REF:$GITHUB_REF"   # the tag with its message
+          gh release create "$GITHUB_REF_NAME" dist/* --verify-tag --notes-from-tag --title "Dino Autopilot ${GITHUB_REF_NAME#v}"

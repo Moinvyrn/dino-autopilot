@@ -3,3 +3,4 @@ node_modules/
 dino-autopilot-*.png
 # crash traces from the lab test example in the README
 crashes.jsonl
+dist/
